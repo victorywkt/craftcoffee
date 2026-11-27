@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Відкриваємо доступне модальне вікно успіху
         openSuccessModal();
-        
+         
         form.reset();
         clearError(usernameInput, 'nameError');
         clearError(emailError, 'emailError');
