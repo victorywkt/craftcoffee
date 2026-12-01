@@ -1,0 +1,342 @@
+// widget.js
+document.addEventListener('DOMContentLoaded', () => {
+  const DEFAULT_STATE = {
+    arabica: 75,
+    roast: 'medium',
+    grind: 'beans',
+    pack: 'firm',
+    weight: '500g',
+  };
+
+  const ROAST_LABELS = {
+    light: 'Легке',
+    medium: 'Середнє',
+    dark: 'Повне',
+  };
+
+  const GRIND_LABELS = {
+    beans: 'Зерна',
+    coarse: 'Крупний',
+    fine: 'Мілкий',
+  };
+
+  const PACK_CONFIG = {
+    firm: { label: 'Фірмовий', price: 10 },
+    eco: { label: 'Екологічний', price: 25 },
+  };
+
+  const WEIGHT_CONFIG = {
+    '500g': { label: '500 г', caption: 'Ціна за 500 г:' },
+    '1kg': { label: '1 кг', caption: 'Ціна за 1 кг:' },
+  };
+
+  const slider = document.getElementById('ratio-slider');
+  const arabicaLabel = document.getElementById('arabica-label');
+  const robustaLabel = document.getElementById('robusta-label');
+  const ratioError = document.getElementById('ratio-error');
+
+  const roastButtons = Array.from(document.querySelectorAll('.roast-option-btn'));
+  const grindButtons = Array.from(document.querySelectorAll('.grind-option-btn'));
+  const packButtons = Array.from(document.querySelectorAll('.pack-option-btn'));
+  const weightButtons = Array.from(document.querySelectorAll('.weight-option-btn'));
+
+  const roastError = document.getElementById('roast-error');
+  const grindError = document.getElementById('grind-error');
+  const packError = document.getElementById('pack-error');
+  const weightError = document.getElementById('weight-error');
+
+  const errorBanner = document.getElementById('widget-error-banner');
+  const errorBannerText = document.getElementById('widget-error-text');
+
+  const summaryRatio = document.getElementById('summary-ratio');
+  const summaryRoast = document.getElementById('summary-roast');
+  const summaryGrind = document.getElementById('summary-grind');
+  const summaryPack = document.getElementById('summary-pack');
+  const summaryWeight = document.getElementById('summary-weight');
+  const priceWeightCaption = document.getElementById('price-weight-caption');
+  const calculatedPrice = document.getElementById('calculated-price');
+  const addBtn = document.getElementById('add-custom-blend-btn');
+  const resetBtn = document.getElementById('reset-custom-blend-btn');
+
+  if (!slider && !calculatedPrice && !addBtn) {
+    return;
+  }
+
+  const state = { ...DEFAULT_STATE };
+  let lastCalculatedBlend = null;
+
+  function setFieldError(errorEl, controlEl, message) {
+    if (errorEl) {
+      if (message) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+      } else {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+    }
+    if (controlEl) {
+      controlEl.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+  }
+
+  function setBannerError(message) {
+    if (!errorBanner || !errorBannerText) return;
+    if (message) {
+      errorBannerText.textContent = message;
+      errorBanner.classList.remove('hidden');
+    } else {
+      errorBannerText.textContent = '';
+      errorBanner.classList.add('hidden');
+    }
+  }
+
+  function styleButtonGroup(buttons, attrName, activeValue) {
+    buttons.forEach((btn) => {
+      const val = btn.getAttribute(attrName);
+      const isSelected = val === activeValue;
+      btn.setAttribute('aria-checked', String(isSelected));
+      btn.classList.toggle('bg-primary', isSelected);
+      btn.classList.toggle('text-white', isSelected);
+      btn.classList.toggle('border-primary', isSelected);
+      btn.classList.toggle('bg-white', !isSelected);
+      btn.classList.toggle('text-darktext', !isSelected);
+      btn.classList.toggle('border-warmBorder', !isSelected);
+    });
+  }
+
+  function parseArabicaValue() {
+    if (!slider) {
+      return { value: DEFAULT_STATE.arabica, error: null };
+    }
+
+    const raw = String(slider.value ?? '').trim();
+    if (raw === '') {
+      return { value: null, error: 'Вкажіть частку Арабіки від 0 до 100%.' };
+    }
+
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || !Number.isInteger(parsed)) {
+      return { value: null, error: 'Частка Арабіки повинна бути цілим числом від 0 до 100%.' };
+    }
+
+    if (parsed < 0 || parsed > 100) {
+      return { value: null, error: 'Частка Арабіки має бути в межах від 0 до 100%.' };
+    }
+
+    return { value: parsed, error: null };
+  }
+
+  function validateOption(currentValue, allowedMap, fallbackKey, errorEl, groupContainer, fieldTitle) {
+    if (Object.prototype.hasOwnProperty.call(allowedMap, currentValue)) {
+      setFieldError(errorEl, groupContainer, null);
+      return { key: currentValue, error: null };
+    }
+
+    const message = `Оберіть коректний варіант для параметра «${fieldTitle}».`;
+    setFieldError(errorEl, groupContainer, message);
+    return { key: fallbackKey, error: message };
+  }
+
+  function updateWidget() {
+    const errors = [];
+
+    const arabicaCheck = parseArabicaValue();
+    if (arabicaCheck.error) {
+      setFieldError(ratioError, slider, arabicaCheck.error);
+      errors.push(arabicaCheck.error);
+    } else {
+      state.arabica = arabicaCheck.value;
+      setFieldError(ratioError, slider, null);
+    }
+
+    const roastCheck = validateOption(
+      state.roast,
+      ROAST_LABELS,
+      DEFAULT_STATE.roast,
+      roastError,
+      document.getElementById('roast-options'),
+      'Ступінь обсмаження'
+    );
+    state.roast = roastCheck.key;
+    if (roastCheck.error) errors.push(roastCheck.error);
+
+    const grindCheck = validateOption(
+      state.grind,
+      GRIND_LABELS,
+      DEFAULT_STATE.grind,
+      grindError,
+      document.getElementById('grind-options'),
+      'Тип помелу'
+    );
+    state.grind = grindCheck.key;
+    if (grindCheck.error) errors.push(grindCheck.error);
+
+    const packCheck = validateOption(
+      state.pack,
+      PACK_CONFIG,
+      DEFAULT_STATE.pack,
+      packError,
+      document.getElementById('pack-options'),
+      'Тип пакета'
+    );
+    state.pack = packCheck.key;
+    if (packCheck.error) errors.push(packCheck.error);
+
+    const weightCheck = validateOption(
+      state.weight,
+      WEIGHT_CONFIG,
+      DEFAULT_STATE.weight,
+      weightError,
+      document.getElementById('weight-options'),
+      'Вага'
+    );
+    state.weight = weightCheck.key;
+    if (weightCheck.error) errors.push(weightCheck.error);
+
+    styleButtonGroup(roastButtons, 'data-roast', state.roast);
+    styleButtonGroup(grindButtons, 'data-grind', state.grind);
+    styleButtonGroup(packButtons, 'data-pack', state.pack);
+    styleButtonGroup(weightButtons, 'data-weight', state.weight);
+
+    setBannerError(errors.length > 0 ? errors[0] : null);
+
+    if (errors.length > 0) {
+      lastCalculatedBlend = null;
+      if (calculatedPrice) {
+        calculatedPrice.textContent = '—';
+      }
+      if (addBtn) {
+        addBtn.disabled = true;
+      }
+      return;
+    }
+
+    const arabica = state.arabica;
+    const robusta = 100 - arabica;
+    const blendBase250 = 260 + Math.round(arabica * 0.9);
+    const packInfo = PACK_CONFIG[state.pack];
+    const weightInfo = WEIGHT_CONFIG[state.weight];
+
+    const price500g = blendBase250 * 2 + packInfo.price;
+    const totalPrice =
+      state.weight === '1kg'
+        ? Math.round(price500g * 2 * 0.9)
+        : price500g;
+
+    if (!Number.isFinite(totalPrice) || totalPrice < 0) {
+      setBannerError('Не вдалося коректно розрахувати вартість бленду.');
+      if (calculatedPrice) calculatedPrice.textContent = '—';
+      if (addBtn) addBtn.disabled = true;
+      lastCalculatedBlend = null;
+      return;
+    }
+
+    if (arabicaLabel) arabicaLabel.textContent = `Арабіка: ${arabica}%`;
+    if (robustaLabel) robustaLabel.textContent = `Робуста: ${robusta}%`;
+
+    if (summaryRatio) {
+      summaryRatio.textContent = `${arabica}% Арабіка / ${robusta}% Робуста`;
+    }
+    if (summaryRoast) {
+      summaryRoast.textContent = ROAST_LABELS[state.roast];
+    }
+    if (summaryGrind) {
+      summaryGrind.textContent = GRIND_LABELS[state.grind];
+    }
+    if (summaryPack) {
+      summaryPack.textContent = `${packInfo.label} (+${packInfo.price} ₴)`;
+    }
+    if (summaryWeight) {
+      summaryWeight.textContent = weightInfo.label;
+    }
+    if (priceWeightCaption) {
+      priceWeightCaption.textContent = weightInfo.caption;
+    }
+    if (calculatedPrice) {
+      calculatedPrice.textContent = `${totalPrice} ₴`;
+    }
+    if (addBtn) {
+      addBtn.disabled = false;
+    }
+
+    lastCalculatedBlend = {
+      title: `Бленд (${arabica}% Арабіка / ${robusta}% Робуста, ${ROAST_LABELS[state.roast].toLowerCase()}, ${GRIND_LABELS[state.grind].toLowerCase()}, ${packInfo.label.toLowerCase()} пакет)`,
+      price: totalPrice,
+      size: weightInfo.label,
+    };
+  }
+
+  function resetWidget() {
+    Object.assign(state, DEFAULT_STATE);
+    if (slider) {
+      slider.value = String(DEFAULT_STATE.arabica);
+    }
+    updateWidget();
+  }
+
+  if (slider) {
+    slider.addEventListener('input', updateWidget);
+    slider.addEventListener('change', updateWidget);
+  }
+
+  roastButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextVal = btn.getAttribute('data-roast');
+      if (nextVal) {
+        state.roast = nextVal;
+        updateWidget();
+      }
+    });
+  });
+
+  grindButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextVal = btn.getAttribute('data-grind');
+      if (nextVal) {
+        state.grind = nextVal;
+        updateWidget();
+      }
+    });
+  });
+
+  packButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextVal = btn.getAttribute('data-pack');
+      if (nextVal) {
+        state.pack = nextVal;
+        updateWidget();
+      }
+    });
+  });
+
+  weightButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextVal = btn.getAttribute('data-weight');
+      if (nextVal) {
+        state.weight = nextVal;
+        updateWidget();
+      }
+    });
+  });
+
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      updateWidget();
+      if (!lastCalculatedBlend || typeof window.addToCart !== 'function') {
+        return;
+      }
+      window.addToCart(
+        lastCalculatedBlend.title,
+        lastCalculatedBlend.price,
+        lastCalculatedBlend.size
+      );
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetWidget);
+  }
+
+  updateWidget();
+});
