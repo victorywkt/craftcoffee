@@ -4,188 +4,198 @@ const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REGEX_PHONE = /^\+380\d{9}$/;
 
 document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('feedbackForm');
-    if (!form) return;
+  // --- СПІЛЬНІ UI-ФУНКЦІЇ ВАЛІДАЦІЇ ---
+  function showError(input, errorId, message = null) {
+    const errorElement = document.getElementById(errorId);
 
+    if (input.type !== 'checkbox') {
+      input.classList.remove('border-warmBorder', 'border-green-500');
+      input.classList.add('border-red-500');
+    }
+    input.setAttribute('aria-invalid', 'true');
+
+    if (errorElement) {
+      if (message) errorElement.textContent = message;
+      errorElement.classList.remove('hidden');
+    }
+  }
+
+  function showSuccess(input, errorId) {
+    const errorElement = document.getElementById(errorId);
+
+    if (input.type !== 'checkbox') {
+      input.classList.remove('border-warmBorder', 'border-red-500');
+      input.classList.add('border-green-500');
+    }
+    input.setAttribute('aria-invalid', 'false');
+
+    if (errorElement) {
+      errorElement.classList.add('hidden');
+    }
+  }
+
+  function clearError(input, errorId) {
+    const errorElement = document.getElementById(errorId);
+
+    if (input.type !== 'checkbox') {
+      input.classList.remove('border-red-500', 'border-green-500');
+      input.classList.add('border-warmBorder');
+    }
+    input.setAttribute('aria-invalid', 'false');
+
+    if (errorElement) {
+      errorElement.classList.add('hidden');
+    }
+  }
+
+  function sanitizeAndFormatPhone(inputEl) {
+    let val = inputEl.value.trim();
+
+    if (val.startsWith('0') && val.length > 1) {
+      val = '+380' + val.substring(1);
+    } else if (/^\d{9}$/.test(val)) {
+      val = '+380' + val;
+    }
+
+    let cleaned = '';
+    for (let i = 0; i < val.length; i++) {
+      const char = val[i];
+      if (i === 0 && char === '+') {
+        cleaned += '+';
+      } else if (/\d/.test(char)) {
+        cleaned += char;
+      }
+    }
+
+    if (cleaned.startsWith('+380') && cleaned.length > 13) {
+      cleaned = cleaned.substring(0, 13);
+    }
+
+    if (inputEl.value !== cleaned) {
+      inputEl.value = cleaned;
+    }
+  }
+
+  // --- МОДАЛЬНЕ ВІКНО УСПІХУ ---
+  const successModal = document.getElementById('success-modal');
+  const successModalTitle = document.getElementById('success-modal-title');
+  const successModalDesc = document.getElementById('success-modal-desc');
+  const closeModalBtn = document.getElementById('close-success-modal');
+  const modalBackdrop = document.getElementById('success-modal-backdrop');
+  let lastFocusedElement = null;
+
+  function openSuccessModal(titleText, descHtml) {
+    lastFocusedElement = document.activeElement;
+    if (successModalTitle && titleText) {
+      successModalTitle.textContent = titleText;
+    }
+    if (successModalDesc && descHtml) {
+      successModalDesc.innerHTML = descHtml;
+    }
+    if (successModal) {
+      successModal.classList.remove('hidden');
+      if (closeModalBtn) closeModalBtn.focus();
+    }
+  }
+
+  function closeSuccessModal() {
+    if (successModal) {
+      successModal.classList.add('hidden');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+  }
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeSuccessModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeSuccessModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && successModal && !successModal.classList.contains('hidden')) {
+      closeSuccessModal();
+    }
+  });
+
+  // --- 1. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ ---
+  const form = document.getElementById('feedbackForm');
+  if (form) {
     const usernameInput = document.getElementById('username');
     const emailInput = document.getElementById('email');
     const phoneInput = document.getElementById('phone');
     const messageInput = document.getElementById('message');
     const agreementInput = document.getElementById('agreement');
 
-    // --- Елементи модального вікна успіху ---
-    const successModal = document.getElementById('success-modal');
-    const closeModalBtn = document.getElementById('close-success-modal');
-    const modalBackdrop = document.getElementById('success-modal-backdrop');
-    let lastFocusedElement = null;
-
-    function openSuccessModal() {
-        lastFocusedElement = document.activeElement;
-        if (successModal) {
-            successModal.classList.remove('hidden');
-            if (closeModalBtn) closeModalBtn.focus();
-        }
-    }
-
-    function closeSuccessModal() {
-        if (successModal) {
-            successModal.classList.add('hidden');
-            if (lastFocusedElement) lastFocusedElement.focus();
-        }
-    }
-
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeSuccessModal);
-    if (modalBackdrop) modalBackdrop.addEventListener('click', closeSuccessModal);
-    
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && successModal && !successModal.classList.contains('hidden')) {
-            closeSuccessModal();
-        }
-    });
-
-    // --- UI-ФУНКЦІЇ КЕРУВАННЯ СТАНАМИ ---
-
-    function showError(input, errorId, message = null) {
-        const errorElement = document.getElementById(errorId);
-        
-        if (input.type !== 'checkbox') {
-            input.classList.remove('border-warmBorder', 'border-green-500');
-            input.classList.add('border-red-500');
-        }
-        input.setAttribute('aria-invalid', 'true');
-
-        if (errorElement) {
-            if (message) errorElement.textContent = message;
-            errorElement.classList.remove('hidden');
-        }
-    }
-
-    function showSuccess(input, errorId) {
-        const errorElement = document.getElementById(errorId);
-
-        if (input.type !== 'checkbox') {
-            input.classList.remove('border-warmBorder', 'border-red-500');
-            input.classList.add('border-green-500');
-        }
-        input.setAttribute('aria-invalid', 'false');
-
-        if (errorElement) {
-            errorElement.classList.add('hidden');
-        }
-    }
-
-    function clearError(input, errorId) {
-        const errorElement = document.getElementById(errorId);
-
-        if (input.type !== 'checkbox') {
-            input.classList.remove('border-red-500', 'border-green-500');
-            input.classList.add('border-warmBorder');
-        }
-        input.setAttribute('aria-invalid', 'false');
-
-        if (errorElement) {
-            errorElement.classList.add('hidden');
-        }
-    }
-
-    // --- ФУНКЦІЇ ВАЛІДАЦІЇ ОКРЕМИХ ПОЛІВ ---
-
     function validateName(showErrors = true) {
-        const value = usernameInput.value.trim();
-        if (value === '') {
-            if (showErrors) clearError(usernameInput, 'nameError');
-            return false;
+      const value = usernameInput.value.trim();
+      if (value === '') {
+        if (showErrors) showError(usernameInput, 'nameError', "Введіть ваше ім'я.");
+        return false;
+      }
+      if (value.length < 2 || !REGEX_NAME.test(value)) {
+        if (showErrors) {
+          showError(usernameInput, 'nameError', "Введіть коректне ім'я (мінімум 2 символи, лише літери).");
         }
-        if (value.length < 2 || !REGEX_NAME.test(value)) {
-            if (showErrors) showError(usernameInput, 'nameError', "Введіть коректне ім'я (мінімум 2 символи, лише літери).");
-            return false;
-        }
-        showSuccess(usernameInput, 'nameError');
-        return true;
+        return false;
+      }
+      showSuccess(usernameInput, 'nameError');
+      return true;
     }
 
     function validateEmail(showErrors = true) {
-        const value = emailInput.value.trim();
-        if (value === '') {
-            if (showErrors) clearError(emailInput, 'emailError');
-            return false;
-        }
-        if (!REGEX_EMAIL.test(value)) {
-            if (showErrors) showError(emailInput, 'emailError', 'Введіть коректну електронну адресу.');
-            return false;
-        }
-        showSuccess(emailInput, 'emailError');
-        return true;
-    }
-
-    function sanitizeAndFormatPhone() {
-        let val = phoneInput.value.trim();
-
-        if (val.startsWith('0') && val.length > 1) {
-            val = '+380' + val.substring(1);
-        } else if (/^\d{9}$/.test(val)) {
-            val = '+380' + val;
-        }
-
-        let cleaned = '';
-        for (let i = 0; i < val.length; i++) {
-            let char = val[i];
-            if (i === 0 && char === '+') {
-                cleaned += '+';
-            } else if (/\d/.test(char)) {
-                cleaned += char;
-            }
-        }
-
-        if (cleaned.startsWith('+380') && cleaned.length > 13) {
-            cleaned = cleaned.substring(0, 13);
-        }
-
-        if (phoneInput.value !== cleaned) {
-            phoneInput.value = cleaned;
-        }
+      const value = emailInput.value.trim();
+      if (value === '') {
+        if (showErrors) showError(emailInput, 'emailError', 'Введіть електронну адресу.');
+        return false;
+      }
+      if (!REGEX_EMAIL.test(value)) {
+        if (showErrors) showError(emailInput, 'emailError', 'Введіть коректну електронну адресу.');
+        return false;
+      }
+      showSuccess(emailInput, 'emailError');
+      return true;
     }
 
     function validatePhone(showErrors = true) {
-        sanitizeAndFormatPhone();
-        const value = phoneInput.value.trim();
-        
-        if (value === '') {
-            if (showErrors) clearError(phoneInput, 'phoneError');
-            return false;
+      sanitizeAndFormatPhone(phoneInput);
+      const value = phoneInput.value.trim();
+
+      if (value === '') {
+        if (showErrors) showError(phoneInput, 'phoneError', 'Введіть номер телефону.');
+        return false;
+      }
+      if (!REGEX_PHONE.test(value)) {
+        if (showErrors) {
+          showError(phoneInput, 'phoneError', 'Введіть номер у строгому форматі +380XXXXXXXXX.');
         }
-        if (!REGEX_PHONE.test(value)) {
-            if (showErrors) showError(phoneInput, 'phoneError', 'Введіть номер у строгому форматі +380XXXXXXXXX.');
-            return false;
-        }
-        showSuccess(phoneInput, 'phoneError');
-        return true;
+        return false;
+      }
+      showSuccess(phoneInput, 'phoneError');
+      return true;
     }
 
     function validateMessage(showErrors = true) {
-        const value = messageInput.value.trim();
-        if (value === '') {
-            if (showErrors) clearError(messageInput, 'messageError');
-            return false;
+      const value = messageInput.value.trim();
+      if (value === '') {
+        if (showErrors) showError(messageInput, 'messageError', 'Введіть текст повідомлення.');
+        return false;
+      }
+      if (value.length < 10) {
+        if (showErrors) {
+          showError(messageInput, 'messageError', 'Повідомлення занадто коротке (мінімум 10 символів).');
         }
-        if (value.length < 10) {
-            if (showErrors) showError(messageInput, 'messageError', 'Повідомлення занадто коротке (мінімум 10 символів).');
-            return false;
-        }
-        showSuccess(messageInput, 'messageError');
-        return true;
+        return false;
+      }
+      showSuccess(messageInput, 'messageError');
+      return true;
     }
 
     function validateAgreement(showErrors = true) {
-        if (!agreementInput.checked) {
-            if (showErrors) showError(agreementInput, 'agreementError', 'Потрібна ваша згода для продовження.');
-            return false;
-        }
-        showSuccess(agreementInput, 'agreementError');
-        return true;
+      if (!agreementInput.checked) {
+        if (showErrors) showError(agreementInput, 'agreementError', 'Потрібна ваша згода для продовження.');
+        return false;
+      }
+      showSuccess(agreementInput, 'agreementError');
+      return true;
     }
 
-    // --- ДИНАМІЧНА ПРИВ'ЯЗКА ПОДІЙ ---
     usernameInput.addEventListener('input', () => validateName(false));
     emailInput.addEventListener('input', () => validateEmail(false));
     phoneInput.addEventListener('input', () => validatePhone(false));
@@ -197,32 +207,139 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneInput.addEventListener('blur', () => validatePhone(true));
     messageInput.addEventListener('blur', () => validateMessage(true));
 
-    // --- ОБРОБКА SUBMIT ---
     form.addEventListener('submit', (event) => {
-        event.preventDefault();
+      event.preventDefault();
 
-        const isNameValid = validateName(true);
-        const isEmailValid = validateEmail(true);
-        const isPhoneValid = validatePhone(true);
-        const isMessageValid = validateMessage(true);
-        const isAgreementValid = validateAgreement(true);
+      const isNameValid = validateName(true);
+      const isEmailValid = validateEmail(true);
+      const isPhoneValid = validatePhone(true);
+      const isMessageValid = validateMessage(true);
+      const isAgreementValid = validateAgreement(true);
 
-        const isFormValid = isNameValid && isEmailValid && isPhoneValid && isMessageValid && isAgreementValid;
+      if (!(isNameValid && isEmailValid && isPhoneValid && isMessageValid && isAgreementValid)) {
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
 
-        if (!isFormValid) {
-            const firstInvalid = form.querySelector('[aria-invalid="true"]');
-            if (firstInvalid) firstInvalid.focus();
-            return;
-        }
+      openSuccessModal(
+        'Дякуємо!',
+        'Ваше повідомлення успішно надіслано.<span class="block text-xs text-darktext/60 mt-2 italic">(Імітація успішного надсилання: форма пройшла клієнтську валідацію)</span>'
+      );
 
-        // Відкриваємо доступне модальне вікно успіху
-        openSuccessModal();
-         
-        form.reset();
-        clearError(usernameInput, 'nameError');
-        clearError(emailError, 'emailError');
-        clearError(phoneError, 'phoneError');
-        clearError(messageError, 'messageError');
-        clearError(agreementInput, 'agreementError');
+      form.reset();
+      clearError(usernameInput, 'nameError');
+      clearError(emailInput, 'emailError');
+      clearError(phoneInput, 'phoneError');
+      clearError(messageInput, 'messageError');
+      clearError(agreementInput, 'agreementError');
     });
+  }
+
+  // --- 2. ФОРМА ОФОРМЛЕННЯ ЗАМОВЛЕННЯ (CHECKOUT) ---
+  const checkoutForm = document.getElementById('checkout-form');
+  if (checkoutForm) {
+    const orderNameInput = document.getElementById('order-name');
+    const orderPhoneInput = document.getElementById('order-phone');
+    const orderAddressInput = document.getElementById('order-address');
+
+    function validateOrderName(showErrors = true) {
+      const value = orderNameInput.value.trim();
+      if (value === '') {
+        if (showErrors) showError(orderNameInput, 'orderNameError', "Введіть ваше ім'я та прізвище.");
+        return false;
+      }
+      if (value.length < 2 || !REGEX_NAME.test(value)) {
+        if (showErrors) {
+          showError(orderNameInput, 'orderNameError', "Введіть коректне ім'я (мінімум 2 символи, лише літери).");
+        }
+        return false;
+      }
+      showSuccess(orderNameInput, 'orderNameError');
+      return true;
+    }
+
+    function validateOrderPhone(showErrors = true) {
+      sanitizeAndFormatPhone(orderPhoneInput);
+      const value = orderPhoneInput.value.trim();
+
+      if (value === '') {
+        if (showErrors) showError(orderPhoneInput, 'orderPhoneError', 'Введіть номер телефону отримувача.');
+        return false;
+      }
+      if (!REGEX_PHONE.test(value)) {
+        if (showErrors) {
+          showError(orderPhoneInput, 'orderPhoneError', 'Введіть номер у форматі +380XXXXXXXXX.');
+        }
+        return false;
+      }
+      showSuccess(orderPhoneInput, 'orderPhoneError');
+      return true;
+    }
+
+    function validateOrderAddress(showErrors = true) {
+      const value = orderAddressInput.value.trim();
+      if (value === '') {
+        if (showErrors) {
+          showError(orderAddressInput, 'orderAddressError', 'Вкажіть місто та відділення Нової Пошти.');
+        }
+        return false;
+      }
+      if (value.length < 5) {
+        if (showErrors) {
+          showError(orderAddressInput, 'orderAddressError', 'Вкажіть повніші дані доставки (мінімум 5 символів).');
+        }
+        return false;
+      }
+      showSuccess(orderAddressInput, 'orderAddressError');
+      return true;
+    }
+
+    orderNameInput.addEventListener('input', () => validateOrderName(false));
+    orderPhoneInput.addEventListener('input', () => validateOrderPhone(false));
+    orderAddressInput.addEventListener('input', () => validateOrderAddress(false));
+
+    orderNameInput.addEventListener('blur', () => validateOrderName(true));
+    orderPhoneInput.addEventListener('blur', () => validateOrderPhone(true));
+    orderAddressInput.addEventListener('blur', () => validateOrderAddress(true));
+
+    checkoutForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (typeof window.getCartLength === 'function' && window.getCartLength() === 0) {
+        const cartEmptyError = document.getElementById('checkoutCartError');
+        if (cartEmptyError) cartEmptyError.classList.remove('hidden');
+        return;
+      }
+
+      const isNameValid = validateOrderName(true);
+      const isPhoneValid = validateOrderPhone(true);
+      const isAddressValid = validateOrderAddress(true);
+
+      if (!(isNameValid && isPhoneValid && isAddressValid)) {
+        const firstInvalid = checkoutForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const customerName = orderNameInput.value.trim();
+
+      if (typeof window.clearCartAfterOrder === 'function') {
+        window.clearCartAfterOrder();
+      }
+      if (typeof window.closeCheckoutModal === 'function') {
+        window.closeCheckoutModal();
+      }
+
+      checkoutForm.reset();
+      clearError(orderNameInput, 'orderNameError');
+      clearError(orderPhoneInput, 'orderPhoneError');
+      clearError(orderAddressInput, 'orderAddressError');
+
+      openSuccessModal(
+        'Замовлення оформлено!',
+        `Дякуємо, <strong>${customerName}</strong>! Ваше замовлення прийнято в обробку. Ми зв'яжемося з вами найближчим часом.`
+      );
+    });
+  }
 });

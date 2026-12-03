@@ -703,317 +703,339 @@
           </div>
 
           <!-- CONSTRUCTOR -->
-<!-- CONSTRUCTOR -->
-<div
-  id="constructor"
-  class="bg-cardBg rounded-xl border-2 border-accent/20 p-6 sm:p-10 shadow-xl scroll-mt-24"
->
-  <div class="max-w-3xl mb-8 space-y-2">
-    <span
-      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase"
-    >
-      <i class="fa-solid fa-wand-magic-sparkles"></i> Інтерактивний сервіс
-    </span>
-    <h2 class="font-heading font-black text-3xl sm:text-4xl text-primary">
-      Конструктор власного бленду
-    </h2>
-    <p class="text-darktext/80 text-sm sm:text-base">
-      Налаштуйте пропорцію Арабіки та Робусти, обсмаження, помел, тип пакета
-      та вагу під свій смаковий профіль.
-    </p>
-  </div>
-
-  <!-- Загальна область повідомлень про помилки віджета -->
-  <div
-    id="widget-error-banner"
-    role="alert"
-    aria-live="polite"
-    class="hidden mb-6 p-4 rounded-xl border border-red-300 bg-red-50 text-red-700 text-xs sm:text-sm font-medium flex items-start gap-2.5"
-  >
-    <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
-    <span id="widget-error-text"></span>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-    <!-- Ліва колонка: параметри конфігурації -->
-    <div class="lg:col-span-7 space-y-5">
-      <!-- 1. Арабіка / Робуста -->
-      <div
-        class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
-      >
-        <div
-          class="flex justify-between items-center font-heading font-bold text-sm text-primary"
-        >
-          <label for="ratio-slider" id="arabica-label">Арабіка: 75%</label>
-          <span id="robusta-label">Робуста: 25%</span>
-        </div>
-        <input
-          type="range"
-          id="ratio-slider"
-          name="ratio"
-          min="0"
-          max="100"
-          value="75"
-          step="5"
-          aria-describedby="ratio-error"
-          aria-invalid="false"
-          class="w-full accent-accent h-2 bg-warmBorder rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        />
-        <p id="ratio-error" class="hidden text-xs text-red-600 font-medium"></p>
-      </div>
-
-      <!-- 2. Ступінь обсмаження (кнопки вибору) -->
-      <div
-        class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
-      >
-        <span
-          id="roast-label"
-          class="block text-xs font-bold uppercase tracking-wider text-primary"
-        >
-          Ступінь обсмаження
-        </span>
-        <div
-          id="roast-options"
-          role="radiogroup"
-          aria-labelledby="roast-label"
-          aria-describedby="roast-error"
-          class="grid grid-cols-3 gap-2.5"
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            data-roast="light"
-            class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Легке
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="true"
-            data-roast="medium"
-            class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Середнє
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            data-roast="dark"
-            class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Повне
-          </button>
-        </div>
-        <p id="roast-error" class="hidden text-xs text-red-600 font-medium"></p>
-      </div>
-
-      <!-- 4. Тип помелу (кнопки вибору) -->
-      <div
-        class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
-      >
-        <span
-          id="grind-label"
-          class="block text-xs font-bold uppercase tracking-wider text-primary"
-        >
-          Тип помелу
-        </span>
-        <div
-          id="grind-options"
-          role="radiogroup"
-          aria-labelledby="grind-label"
-          aria-describedby="grind-error"
-          class="grid grid-cols-3 gap-2.5"
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked="true"
-            data-grind="beans"
-            class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Зерна
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            data-grind="coarse"
-            class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Крупний
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked="false"
-            data-grind="fine"
-            class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-          >
-            Мілкий
-          </button>
-        </div>
-        <p id="grind-error" class="hidden text-xs text-red-600 font-medium"></p>
-      </div>
-
-      <!-- 3 та 5. Тип пакета та Вага (500 г / 1 кг) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div
-          class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
-        >
-          <span
-            id="pack-label"
-            class="block text-xs font-bold uppercase tracking-wider text-primary"
-          >
-            Тип пакета
-          </span>
           <div
-            id="pack-options"
-            role="radiogroup"
-            aria-labelledby="pack-label"
-            aria-describedby="pack-error"
-            class="grid grid-cols-2 gap-2.5"
+            id="constructor"
+            class="bg-cardBg rounded-xl border-2 border-accent/20 p-6 sm:p-10 shadow-xl scroll-mt-24"
           >
-            <button
-              type="button"
-              role="radio"
-              aria-checked="true"
-              data-pack="firm"
-              class="pack-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+            <div class="max-w-3xl mb-8 space-y-2">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Інтерактивний сервіс
+              </span>
+              <h2 class="font-heading font-black text-3xl sm:text-4xl text-primary">
+                Конструктор власного бленду
+              </h2>
+              <p class="text-darktext/80 text-sm sm:text-base">
+                Налаштуйте пропорцію Арабіки та Робусти, обсмаження, помел, тип пакета
+                та вагу під свій смаковий профіль.
+              </p>
+            </div>
+
+            <!-- Загальна область повідомлень про помилки віджета -->
+            <div
+              id="widget-error-banner"
+              role="alert"
+              aria-live="polite"
+              class="hidden mb-6 p-4 rounded-xl border border-red-300 bg-red-50 text-red-700 text-xs sm:text-sm font-medium flex items-start gap-2.5"
             >
-              <span>Фірмовий</span>
-              <span class="text-[11px] font-medium opacity-85">+10 ₴</span>
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked="false"
-              data-pack="eco"
-              class="pack-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              <span>Екологічний</span>
-              <span class="text-[11px] font-medium text-accent">+25 ₴</span>
-            </button>
+              <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+              <span id="widget-error-text"></span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <!-- Ліва колонка: параметри конфігурації -->
+              <div class="lg:col-span-7 space-y-5">
+                <!-- 1. Арабіка / Робуста -->
+                <div
+                  class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
+                >
+                  <div
+                    class="flex justify-between items-center font-heading font-bold text-sm text-primary"
+                  >
+                    <label for="ratio-slider" id="arabica-label">Арабіка: 75%</label>
+                    <span id="robusta-label">Робуста: 25%</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="ratio-slider"
+                    name="ratio"
+                    min="0"
+                    max="100"
+                    value="75"
+                    step="5"
+                    aria-describedby="ratio-error"
+                    aria-invalid="false"
+                    class="w-full accent-accent h-2 bg-warmBorder rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  />
+                  <p id="ratio-error" class="hidden text-xs text-red-600 font-medium"></p>
+                </div>
+
+                <!-- 2. Ступінь обсмаження (кнопки вибору) -->
+                <div
+                  class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
+                >
+                  <span
+                    id="roast-label"
+                    class="block text-xs font-bold uppercase tracking-wider text-primary"
+                  >
+                    Ступінь обсмаження
+                  </span>
+                  <div
+                    id="roast-options"
+                    role="radiogroup"
+                    aria-labelledby="roast-label"
+                    aria-describedby="roast-error"
+                    class="grid grid-cols-3 gap-2.5"
+                  >
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      data-roast="light"
+                      class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Легке</span>
+                      <span class="text-[11px] font-medium opacity-75">+0 ₴</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      data-roast="medium"
+                      class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Середнє</span>
+                      <span class="text-[11px] font-medium opacity-85">+10 ₴</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      data-roast="dark"
+                      class="roast-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Повне</span>
+                      <span class="text-[11px] font-medium opacity-85">+15 ₴</span>
+                    </button>
+                  </div>
+                  <p id="roast-error" class="hidden text-xs text-red-600 font-medium"></p>
+                </div>
+
+                <!-- 3. Тип помелу (кнопки вибору) -->
+                <div
+                  class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
+                >
+                  <span
+                    id="grind-label"
+                    class="block text-xs font-bold uppercase tracking-wider text-primary"
+                  >
+                    Тип помелу
+                  </span>
+                  <div
+                    id="grind-options"
+                    role="radiogroup"
+                    aria-labelledby="grind-label"
+                    aria-describedby="grind-error"
+                    class="grid grid-cols-3 gap-2.5"
+                  >
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      data-grind="beans"
+                      class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Зерна</span>
+                      <span class="text-[11px] font-medium opacity-75">+0 ₴</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      data-grind="coarse"
+                      class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Крупний</span>
+                      <span class="text-[11px] font-medium opacity-85">+10 ₴</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      data-grind="fine"
+                      class="grind-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                    >
+                      <span>Дрібний</span>
+                      <span class="text-[11px] font-medium opacity-85">+20 ₴</span>
+                    </button>
+                  </div>
+                  <p id="grind-error" class="hidden text-xs text-red-600 font-medium"></p>
+                </div>
+
+                <!-- 4 та 5. Тип пакета та Вага (500 г / 1 кг) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div
+                    class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
+                  >
+                    <span
+                      id="pack-label"
+                      class="block text-xs font-bold uppercase tracking-wider text-primary"
+                    >
+                      Тип пакета
+                    </span>
+                    <div
+                      id="pack-options"
+                      role="radiogroup"
+                      aria-labelledby="pack-label"
+                      aria-describedby="pack-error"
+                      class="grid grid-cols-2 gap-2.5"
+                    >
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="true"
+                        data-pack="firm"
+                        class="pack-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                      >
+                        <span>Фірмовий</span>
+                        <span class="text-[11px] font-medium opacity-85">+10 ₴</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="false"
+                        data-pack="eco"
+                        class="pack-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                      >
+                        <span>Екологічний</span>
+                        <span class="text-[11px] font-medium text-accent">+25 ₴</span>
+                      </button>
+                    </div>
+                    <p id="pack-error" class="hidden text-xs text-red-600 font-medium"></p>
+                  </div>
+
+                  <div
+                    class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
+                  >
+                    <span
+                      id="weight-label"
+                      class="block text-xs font-bold uppercase tracking-wider text-primary"
+                    >
+                      Вага (фасування)
+                    </span>
+                    <div
+                      id="weight-options"
+                      role="radiogroup"
+                      aria-labelledby="weight-label"
+                      aria-describedby="weight-error"
+                      class="grid grid-cols-2 gap-2.5"
+                    >
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="true"
+                        data-weight="500g"
+                        class="weight-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                      >
+                        <span>500 г</span>
+                        <span class="text-[11px] font-medium opacity-75">Стандарт</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked="false"
+                        data-weight="1kg"
+                        class="weight-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                      >
+                        <span>1 кг</span>
+                        <span class="text-[11px] font-bold text-accent">-5% вигідніше</span>
+                      </button>
+                    </div>
+                    <p
+                      id="weight-error"
+                      class="hidden text-xs text-red-600 font-medium"
+                    ></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Права колонка: блок результату з динамічною ціною та двома кнопками -->
+              <div
+                id="constructor-summary"
+                class="lg:col-span-5 bg-primary text-secondary p-6 rounded-xl space-y-6 shadow-lg"
+              >
+                <div class="border-b border-secondary/20 pb-3">
+                  <h3 class="font-heading font-bold text-xl">Профіль бленду</h3>
+                  <p class="text-xs text-secondary/70 mt-0.5">
+                    Загальна інформація до замовлення
+                  </p>
+                </div>
+
+                <dl id="blend-summary-list" class="space-y-2.5 text-xs sm:text-sm">
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-secondary/75">Пропорція:</dt>
+                    <dd id="summary-ratio" class="font-semibold text-right">
+                      75% Арабіка / 25% Робуста
+                    </dd>
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-secondary/75">Обсмаження:</dt>
+                    <dd id="summary-roast" class="font-semibold text-right">
+                      Середнє (+10 ₴)
+                    </dd>
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-secondary/75">Помел:</dt>
+                    <dd id="summary-grind" class="font-semibold text-right">Зерна</dd>
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-secondary/75">Пакет:</dt>
+                    <dd id="summary-pack" class="font-semibold text-right">
+                      Фірмовий (+10 ₴)
+                    </dd>
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <dt class="text-secondary/75">Вага:</dt>
+                    <dd id="summary-weight" class="font-semibold text-right">500 г</dd>
+                  </div>
+                </dl>
+
+                <!-- Повідомлення про знижку -5% за 1 кг -->
+                <div
+                  id="summary-discount-note"
+                  class="hidden px-3 py-2 rounded-lg bg-accent/20 border border-accent/40 text-xs text-white font-semibold flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-tag text-accent"></i>
+                  <span>Застосовано знижку -5% за замовлення 1 кг</span>
+                </div>
+
+                <div class="pt-4 border-t border-secondary/20 space-y-4">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <span id="price-weight-caption" class="text-xs sm:text-sm text-secondary/75">
+                      Ціна за 500 г:
+                    </span>
+                    <span
+                      id="calculated-price"
+                      aria-live="polite"
+                      class="font-heading font-black text-3xl text-white"
+                      >676 ₴</span
+                    >
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      id="add-custom-blend-btn"
+                      type="button"
+                      class="w-full px-4 py-3.5 rounded-xl bg-accent text-white font-bold hover:bg-accentHover transition-colors text-sm shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <i class="fa-solid fa-cart-plus"></i>
+                      <span>До кошика</span>
+                    </button>
+                    <button
+                      id="reset-custom-blend-btn"
+                      type="button"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white/10 text-secondary border border-secondary/25 font-semibold hover:bg-white/20 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <i class="fa-solid fa-rotate-left"></i>
+                      <span>Скинути</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p id="pack-error" class="hidden text-xs text-red-600 font-medium"></p>
         </div>
-
-        <div
-          class="bg-secondary p-4 sm:p-5 rounded-xl border border-warmBorder space-y-3"
-        >
-          <span
-            id="weight-label"
-            class="block text-xs font-bold uppercase tracking-wider text-primary"
-          >
-            Вага (фасування)
-          </span>
-          <div
-            id="weight-options"
-            role="radiogroup"
-            aria-labelledby="weight-label"
-            aria-describedby="weight-error"
-            class="grid grid-cols-2 gap-2.5"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked="true"
-              data-weight="500g"
-              class="weight-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white border border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              500 г
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked="false"
-              data-weight="1kg"
-              class="weight-option-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              1 кг
-            </button>
-          </div>
-          <p
-            id="weight-error"
-            class="hidden text-xs text-red-600 font-medium"
-          ></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Права колонка: блок результату з динамічною ціною та двома кнопками -->
-    <div
-      id="constructor-summary"
-      class="lg:col-span-5 bg-primary text-secondary p-6 rounded-xl space-y-6 shadow-lg"
-    >
-      <div class="border-b border-secondary/20 pb-3">
-        <h3 class="font-heading font-bold text-xl">Профіль бленду</h3>
-      </div>
-
-      <dl id="blend-summary-list" class="space-y-2.5 text-xs sm:text-sm">
-        <div class="flex justify-between gap-3">
-          <dt class="text-secondary/75">Пропорція:</dt>
-          <dd id="summary-ratio" class="font-semibold text-right">
-            75% Арабіка / 25% Робуста
-          </dd>
-        </div>
-        <div class="flex justify-between gap-3">
-          <dt class="text-secondary/75">Обсмаження:</dt>
-          <dd id="summary-roast" class="font-semibold text-right">Середнє</dd>
-        </div>
-        <div class="flex justify-between gap-3">
-          <dt class="text-secondary/75">Помел:</dt>
-          <dd id="summary-grind" class="font-semibold text-right">Зерна</dd>
-        </div>
-        <div class="flex justify-between gap-3">
-          <dt class="text-secondary/75">Пакет:</dt>
-          <dd id="summary-pack" class="font-semibold text-right">
-            Фірмовий (+10 ₴)
-          </dd>
-        </div>
-        <div class="flex justify-between gap-3">
-          <dt class="text-secondary/75">Вага:</dt>
-          <dd id="summary-weight" class="font-semibold text-right">500 г</dd>
-        </div>
-      </dl>
-
-      <div class="pt-4 border-t border-secondary/20 space-y-4">
-        <div class="flex items-baseline justify-between gap-3">
-          <span id="price-weight-caption" class="text-xs sm:text-sm text-secondary/75">
-            Ціна за 500 г:
-          </span>
-          <span
-            id="calculated-price"
-            aria-live="polite"
-            class="font-heading font-black text-3xl text-white"
-            >666 ₴</span
-          >
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            id="add-custom-blend-btn"
-            type="button"
-            class="w-full px-4 py-3.5 rounded-xl bg-accent text-white font-bold hover:bg-accentHover transition-colors text-sm shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-cart-plus"></i>
-            <span>До кошика</span>
-          </button>
-          <button
-            id="reset-custom-blend-btn"
-            type="button"
-            class="w-full px-4 py-3.5 rounded-xl bg-white/10 text-secondary border border-secondary/25 font-semibold hover:bg-white/20 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer flex items-center justify-center gap-2"
-          >
-            <i class="fa-solid fa-rotate-left"></i>
-            <span>Скинути</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
       </section>
 
       <!-- 6. REVIEWS SECTION (Swiper.js) -->
@@ -1731,27 +1753,28 @@
       <div
         class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-secondary shadow-2xl p-6 flex flex-col justify-between"
       >
-        <div>
+        <div class="flex flex-col flex-grow overflow-hidden">
           <div
-            class="flex items-center justify-between pb-4 border-b border-warmBorder"
+            class="flex items-center justify-between pb-4 border-b border-warmBorder shrink-0"
           >
             <h3 class="font-heading font-bold text-xl text-primary">
               <i class="fa-solid fa-cart-shopping text-accent"></i> Ваш кошик
             </h3>
             <button
               onclick="closeCartModal()"
-              class="text-darktext/60 hover:text-primary"
+              aria-label="Закрити кошик"
+              class="text-darktext/60 hover:text-primary p-1"
             >
               <i class="fa-solid fa-xmark text-xl"></i>
             </button>
           </div>
-          <div id="cart-items" class="py-4 space-y-3">
+          <div id="cart-items" class="py-4 space-y-3 overflow-y-auto flex-grow">
             <p class="text-center text-sm text-darktext/60 py-8">
               Ваш кошик порожній
             </p>
           </div>
         </div>
-        <div class="border-t border-warmBorder pt-4 space-y-4">
+        <div id="cart-footer" class="hidden border-t border-warmBorder pt-4 space-y-4 shrink-0">
           <div
             class="flex justify-between items-center font-heading font-bold text-lg text-primary"
           >
@@ -1760,7 +1783,7 @@
           </div>
           <button
             onclick="checkoutCart()"
-            class="w-full py-3.5 bg-primary text-secondary rounded-xl font-bold hover:bg-accent transition-colors text-sm"
+            class="w-full py-3.5 bg-primary text-secondary rounded-xl font-bold hover:bg-accent transition-colors text-sm cursor-pointer"
           >
             Оформити замовлення
           </button>
@@ -1771,7 +1794,6 @@
     <!-- JAVASCRIPT LOGIC -->
     <script>
       let cart = [];
-      let constructorState = { arabica: 75, robusta: 25 };
 
       function toggleMobileMenu() {
         document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -1795,69 +1817,110 @@
         });
       }
 
-      function updateConstructor() {
-        const val = document.getElementById('ratio-slider').value;
-        constructorState.arabica = val;
-        constructorState.robusta = 100 - val;
-        document.getElementById('arabica-label').innerText = `Арабіка: ${val}%`;
-        document.getElementById('robusta-label').innerText = `Робуста: ${
-          100 - val
-        }%`;
-        document.getElementById('calculated-price').innerText = `${
-          260 + Math.round(val * 0.9)
-        } ₴`;
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className =
+          'bg-primary text-secondary px-4 py-3 rounded-xl shadow-lg border border-warmBorder/20 text-xs sm:text-sm font-medium flex items-center gap-2 transition-opacity duration-300';
+        toast.innerHTML = `<i class="fa-solid fa-circle-check text-accent"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
       }
 
       function addToCart(title, price, size) {
-        cart.push({ id: Date.now(), title, price, size });
+        cart.push({ id: Date.now() + Math.random(), title, price, size });
+        updateCartUI();
+        showToast(`Додано до кошика: ${title}`);
+      }
+
+      function removeFromCart(index) {
+        if (index < 0 || index >= cart.length) return;
+        cart.splice(index, 1);
         updateCartUI();
       }
 
-      function addCustomBlendToCart() {
-        const sliderVal = document.getElementById('ratio-slider').value;
-        const arabica = sliderVal;
-        const robusta = 100 - sliderVal;
-        const price = 260 + Math.round(sliderVal * 0.9);
-
-        const title = `Власний бленд (${arabica}% Арабіка / ${robusta}% Робуста)`;
-        addToCart(title, price, '250g');
+      function getCartLength() {
+        return cart.length;
       }
 
-      function updateCartUI() {
-        const counter = document.getElementById('cart-counter');
-        counter.innerText = cart.length;
-        counter.classList.toggle('hidden', cart.length === 0);
+      function clearCartAfterOrder() {
+        cart = [];
+        updateCartUI();
+      }
 
-        const container = document.getElementById('cart-items');
-        const checkoutSection = document.querySelector('#cart-modal .border-t');
+      function renderOrderItemsList(targetId, emptyText) {
+        const container = document.getElementById(targetId);
+        if (!container) return 0;
 
         if (cart.length === 0) {
-          container.innerHTML =
-            '<p class="text-center text-sm text-darktext/60 py-8">Ваш кошик порожній</p>';
-          document.getElementById('cart-total-price').innerText = '0 ₴';
-          if (checkoutSection) checkoutSection.classList.add('hidden');
-          return;
+          container.innerHTML = `<p class="text-center text-sm text-darktext/60 py-6">${emptyText}</p>`;
+          return 0;
         }
-
-        if (checkoutSection) checkoutSection.classList.remove('hidden');
 
         let total = 0;
         container.innerHTML = cart
-          .map((item) => {
+          .map((item, index) => {
             total += item.price;
-            return `<div class="flex justify-between items-center bg-primary/5 p-3 rounded-xl border border-warmBorder">
-                <div>
-                    <p class="font-bold text-sm text-primary">${item.title}</p>
-                    <p class="text-xs text-darktext/60">${item.size} • ${item.price} ₴</p>
-                </div>
+            return `<div class="flex justify-between items-center gap-3 bg-primary/5 p-3 rounded-xl border border-warmBorder">
+              <div class="min-w-0">
+                <p class="font-bold text-xs sm:text-sm text-primary break-words">${item.title}</p>
+                <p class="text-xs text-darktext/65 mt-0.5">${item.size} • <span class="font-semibold text-primary">${item.price} ₴</span></p>
+              </div>
+              <button
+                type="button"
+                onclick="removeFromCart(${index})"
+                aria-label="Видалити ${item.title} з кошика"
+                title="Видалити товар"
+                class="shrink-0 w-8 h-8 rounded-lg bg-white border border-warmBorder text-red-500 hover:bg-red-50 hover:border-red-300 transition-colors flex items-center justify-center cursor-pointer"
+              >
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
             </div>`;
           })
           .join('');
 
-        document.getElementById('cart-total-price').innerText = `${total} ₴`;
+        return total;
+      }
+
+      function updateCartUI() {
+        const counter = document.getElementById('cart-counter');
+        if (counter) {
+          counter.innerText = cart.length;
+          counter.classList.toggle('hidden', cart.length === 0);
+        }
+
+        const total = renderOrderItemsList('cart-items', 'Ваш кошик порожній');
+        const checkoutSection = document.getElementById('cart-footer');
+        const cartTotalEl = document.getElementById('cart-total-price');
+
+        if (cartTotalEl) cartTotalEl.innerText = `${total} ₴`;
+        if (checkoutSection) {
+          checkoutSection.classList.toggle('hidden', cart.length === 0);
+        }
+
+        // Оновлюємо також список товарів у вікні оформлення замовлення, якщо воно відкрите
+        renderOrderItemsList('checkout-items-list', 'Кошик порожній. Додайте товари, щоб оформити замовлення.');
+        const checkoutTotalEl = document.getElementById('checkout-total-price');
+        if (checkoutTotalEl) checkoutTotalEl.innerText = `${total} ₴`;
+
+        const submitOrderBtn = document.getElementById('submit-order-btn');
+        const checkoutCartError = document.getElementById('checkoutCartError');
+        if (submitOrderBtn) {
+          submitOrderBtn.disabled = cart.length === 0;
+          submitOrderBtn.classList.toggle('opacity-50', cart.length === 0);
+          submitOrderBtn.classList.toggle('cursor-not-allowed', cart.length === 0);
+        }
+        if (checkoutCartError) {
+          checkoutCartError.classList.toggle('hidden', cart.length > 0);
+        }
       }
 
       function openCartModal() {
+        updateCartUI();
         document.getElementById('cart-modal').classList.remove('hidden');
       }
 
@@ -1872,112 +1935,127 @@
       function checkoutCart() {
         if (cart.length === 0) return;
 
-        let total = cart.reduce((sum, item) => sum + item.price, 0);
-        document.getElementById(
-          'checkout-total-price'
-        ).innerText = `${total} ₴`;
-
+        updateCartUI();
         closeCartModal();
         document.getElementById('checkout-modal').classList.remove('hidden');
       }
 
-      function submitOrder(e) {
-        e.preventDefault();
-
-        const name = document.getElementById('order-name').value;
-
-        cart = [];
-        updateCartUI();
-
-        closeCheckoutModal();
-        document.getElementById('checkout-form').reset();
-
-        alert(
-          `Дякуємо, ${name}! Ваше замовлення успішно оформлено. Ми зв'яжемося з вами найближчим часом.`
-        );
-      }
-
       function handleSubscribe(e) {
         e.preventDefault();
-        alert('Промокод надіслано!');
+        showToast('Промокод на знижку 10% надіслано!');
         e.target.reset();
       }
     </script>
 
-    <!-- CHECKOUT MODAL (Форма ввода данных) -->
+    <!-- CHECKOUT MODAL (Оформлення замовлення з видаленням товарів і валідацією) -->
     <div
       id="checkout-modal"
-      class="fixed inset-0 z-50 hidden"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
+      aria-labelledby="checkout-modal-title"
     >
       <div
-        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm"
         onclick="closeCheckoutModal()"
       ></div>
       <div
-        class="absolute inset-0 m-auto max-w-lg w-full bg-secondary shadow-2xl p-6 sm:p-8 rounded-2xl border border-warmBorder flex flex-col max-h-[90vh] overflow-y-auto"
+        class="relative z-10 max-w-lg w-full bg-secondary shadow-2xl p-6 sm:p-8 rounded-2xl border border-warmBorder flex flex-col max-h-[90vh] overflow-y-auto"
       >
         <div
-          class="flex items-center justify-between pb-4 border-b border-warmBorder mb-6"
+          class="flex items-center justify-between pb-4 border-b border-warmBorder mb-5"
         >
-          <h3 class="font-heading font-bold text-xl text-primary">
+          <h3 id="checkout-modal-title" class="font-heading font-bold text-xl text-primary">
             <i class="fa-solid fa-clipboard-check text-accent"></i> Оформлення
             замовлення
           </h3>
           <button
+            type="button"
             onclick="closeCheckoutModal()"
-            class="text-darktext/60 hover:text-primary"
+            aria-label="Закрити вікно оформлення замовлення"
+            class="text-darktext/60 hover:text-primary p-1"
           >
             <i class="fa-solid fa-xmark text-xl"></i>
           </button>
         </div>
 
+        <!-- Список обраних товарів з можливістю видалення -->
+        <div class="mb-5 space-y-2">
+          <span class="block text-xs font-bold uppercase tracking-wider text-primary">
+            Ваше замовлення
+          </span>
+          <div id="checkout-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+          <p id="checkoutCartError" class="hidden text-xs text-red-500 font-medium">
+            Неможливо оформити порожній кошик. Додайте хоча б один товар.
+          </p>
+        </div>
+
         <form
           id="checkout-form"
-          onsubmit="submitOrder(event)"
+          novalidate
           class="space-y-4"
         >
-          <div>
+          <div class="space-y-1">
             <label
-              class="block text-xs font-bold uppercase tracking-wider text-primary mb-1"
-              >Ваше ім'я та прізвище</label
+              for="order-name"
+              class="block text-xs font-bold uppercase tracking-wider text-primary"
+              >Ваше ім'я та прізвище <span class="text-accent">*</span></label
             >
             <input
               type="text"
               id="order-name"
+              name="orderName"
               required
-              placeholder="Ваше ім'я"
-              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+              placeholder="Наприклад: Віктор Вікторович"
+              aria-describedby="orderNameError"
+              aria-invalid="false"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
+            <p id="orderNameError" class="hidden text-xs text-red-500 font-medium">
+              Введіть коректне ім'я та прізвище.
+            </p>
           </div>
 
-          <div>
+          <div class="space-y-1">
             <label
-              class="block text-xs font-bold uppercase tracking-wider text-primary mb-1"
-              >Номер телефону</label
+              for="order-phone"
+              class="block text-xs font-bold uppercase tracking-wider text-primary"
+              >Номер телефону <span class="text-accent">*</span></label
             >
             <input
               type="tel"
               id="order-phone"
+              name="orderPhone"
               required
-              placeholder="+380 (00) 000-00-00"
-              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+              placeholder="+380XXXXXXXXX"
+              aria-describedby="orderPhoneError"
+              aria-invalid="false"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
+            <p id="orderPhoneError" class="hidden text-xs text-red-500 font-medium">
+              Введіть номер у форматі +380XXXXXXXXX.
+            </p>
           </div>
 
-          <div>
+          <div class="space-y-1">
             <label
-              class="block text-xs font-bold uppercase tracking-wider text-primary mb-1"
-              >Місто та відділення Нової Пошти</label
+              for="order-address"
+              class="block text-xs font-bold uppercase tracking-wider text-primary"
+              >Місто та відділення Нової Пошти <span class="text-accent">*</span></label
             >
             <input
               type="text"
               id="order-address"
+              name="orderAddress"
               required
-              placeholder="м. Місто, відділення №"
-              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm"
+              placeholder="м. Львів, відділення №1"
+              aria-describedby="orderAddressError"
+              aria-invalid="false"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
+            <p id="orderAddressError" class="hidden text-xs text-red-500 font-medium">
+              Вкажіть місто та номер відділення Нової Пошти.
+            </p>
           </div>
 
           <div
@@ -1996,8 +2074,9 @@
           </div>
 
           <button
+            id="submit-order-btn"
             type="submit"
-            class="w-full py-4 bg-primary text-secondary rounded-xl font-bold hover:bg-accent transition-colors text-sm shadow-md"
+            class="w-full py-4 bg-primary text-secondary rounded-xl font-bold hover:bg-accent transition-colors text-sm shadow-md cursor-pointer"
           >
             Підтвердити замовлення
           </button>
