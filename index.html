@@ -16,13 +16,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Raleway:wght@600;700;800;900&display=swap"
       rel="stylesheet"
     />
-  
-    <link rel="icon" type="image/png" href="/assets/favicon.png">
+
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="css/all.min.css" />
 
-    <!-- лаб10 -->
+    <!-- Swiper & Fancybox -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
@@ -31,11 +31,9 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"
     />
-    <!-- лаб10 -->
 
-    <!-- Tailwind CSS CDN -->
-    <link rel="stylesheet" href="css/tailwind.min.css">
-
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="css/tailwind.min.css" />
 
     <meta property="og:image" content="https://bolt.new/static/og_default.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -71,7 +69,7 @@
           <div class="flex flex-col">
             <span
               class="font-heading font-black text-xl leading-none tracking-tight text-primary"
-              >СМАЖЕННА</span
+              >СМАЖЕНА</span
             >
             <span
               class="font-heading font-semibold text-xs tracking-widest text-accent uppercase"
@@ -140,14 +138,15 @@
           <!-- Cart Button -->
           <button
             id="cart-btn"
+            type="button"
             onclick="openCartModal()"
-            class="relative p-2.5 rounded-xl bg-primary text-secondary hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            class="relative p-2.5 rounded-xl bg-primary text-secondary hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             aria-label="Переглянути кошик"
           >
             <i class="fa-solid fa-cart-shopping text-lg"></i>
             <span
               id="cart-counter"
-              class="hidden absolute -top-1.5 -right-1.5 bg-accent text-white text-xs font-bold w-5 h-5 rounded-full border-2 border-secondary flex items-center justify-center animate-pulse"
+              class="hidden absolute -top-1.5 -right-1.5 bg-accent text-white text-xs font-bold min-w-5 h-5 px-1 rounded-full border-2 border-secondary flex items-center justify-center"
               >0</span
             >
           </button>
@@ -155,8 +154,10 @@
           <!-- Mobile Menu Button -->
           <button
             id="mobile-menu-btn"
+            type="button"
             onclick="toggleMobileMenu()"
-            class="md:hidden p-2.5 rounded-xl text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             aria-label="Відкрити меню"
           >
             <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
@@ -171,43 +172,43 @@
       >
         <a
           href="#hero"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Головна</a
         >
         <a
           href="#benefits"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Переваги</a
         >
         <a
           href="#roasting-process"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Виробництво</a
         >
         <a
           href="#services"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Каталог</a
         >
         <a
           href="#reviews"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Відгуки</a
         >
         <a
           href="#gallery"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Галерея</a
         >
         <a
           href="#constructor"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent flex items-center gap-2"
         >
           <i class="fa-solid fa-wand-magic-sparkles text-accent"></i>
@@ -215,7 +216,7 @@
         </a>
         <a
           href="#contacts"
-          onclick="toggleMobileMenu()"
+          onclick="closeMobileMenu()"
           class="block px-3 py-2 rounded-xl font-medium text-darktext hover:bg-primary/5 hover:text-accent"
           >Контакти</a
         >
@@ -456,17 +457,26 @@
 
           <figure class="max-w-4xl mx-auto">
             <div
-              class="max-w-3xl mx-auto aspect-video rounded-xl overflow-hidden shadow-lg"
+              id="youtube-facade"
+              class="relative max-w-3xl mx-auto aspect-video rounded-xl overflow-hidden shadow-lg bg-primary border border-warmBorder"
             >
-              <iframe
-                title="Відеопрезентація процесу обсмаження кави"
-                class="w-full h-full"
-                src="https://www.youtube.com/embed/yXKVjt6cPRM"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
+              <button
+                type="button"
+                onclick="loadRoastingVideo()"
+                aria-label="Запустити відеоогляд процесу обсмаження кави"
+                class="group relative w-full h-full flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-              </iframe>
+                <img
+                  src="https://i.ytimg.com/vi/yXKVjt6cPRM/hqdefault.jpg"
+                  alt="Прев'ю відео про обсмаження кави у ростерії"
+                  loading="lazy"
+                  class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition-colors"></div>
+                <span class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-accent text-white shadow-2xl flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-play ml-1"></i>
+                </span>
+              </button>
             </div>
             <figcaption
               class="mt-4 text-center text-sm text-darktext/70 font-medium"
@@ -503,26 +513,30 @@
 
               <div class="flex flex-wrap gap-2">
                 <button
+                  type="button"
                   onclick="filterCatalog('all', this)"
-                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white transition-all"
+                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white transition-all cursor-pointer"
                 >
                   Всі
                 </button>
                 <button
+                  type="button"
                   onclick="filterCatalog('espresso', this)"
-                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all"
+                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all cursor-pointer"
                 >
                   Еспресо
                 </button>
                 <button
+                  type="button"
                   onclick="filterCatalog('filter', this)"
-                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all"
+                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all cursor-pointer"
                 >
                   Фільтр
                 </button>
                 <button
+                  type="button"
                   onclick="filterCatalog('single', this)"
-                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all"
+                  class="catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all cursor-pointer"
                 >
                   Моносорти
                 </button>
@@ -569,14 +583,15 @@
                   class="px-6 pb-6 flex items-center justify-between border-t border-warmBorder/40 pt-4"
                 >
                   <div>
-                    <span class="text-xs text-darktext/60 block">250g</span>
+                    <span class="text-xs text-darktext/60 block">250 г</span>
                     <span class="font-heading font-bold text-xl text-primary"
                       >280 ₴</span
                     >
                   </div>
                   <button
-                    onclick="addToCart('Еспресо Бленд Оксамит', 280, '250g')"
-                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2"
+                    type="button"
+                    onclick="addToCart('Еспресо Бленд Оксамит', 280, '250 г')"
+                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2 cursor-pointer"
                   >
                     <i class="fa-solid fa-plus"></i> В кошик
                   </button>
@@ -592,7 +607,7 @@
                   <div class="relative h-56 overflow-hidden">
                     <img
                       src="https://i.ibb.co/BHMM8r3k/Ethiopia-Yorgachef.jpg"
-                      alt="Ефіопія Яргачеф"
+                      alt="Ефіопія Їргачеф"
                       class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
                     <span
@@ -608,7 +623,7 @@
                     <h3
                       class="font-heading font-bold text-xl text-primary my-2"
                     >
-                      Ефіопія Яргачеф
+                      Ефіопія Їргачеф
                     </h3>
                     <p class="text-xs text-darktext/75 mb-4">
                       Яскраві ноти жасмину, бергамоту та спелого персика.
@@ -619,14 +634,15 @@
                   class="px-6 pb-6 flex items-center justify-between border-t border-warmBorder/40 pt-4"
                 >
                   <div>
-                    <span class="text-xs text-darktext/60 block">250g</span>
+                    <span class="text-xs text-darktext/60 block">250 г</span>
                     <span class="font-heading font-bold text-xl text-primary"
                       >340 ₴</span
                     >
                   </div>
                   <button
-                    onclick="addToCart('Ефіопія Яргачеф', 340, '250g')"
-                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2"
+                    type="button"
+                    onclick="addToCart('Ефіопія Їргачеф', 340, '250 г')"
+                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2 cursor-pointer"
                   >
                     <i class="fa-solid fa-plus"></i> В кошик
                   </button>
@@ -666,14 +682,15 @@
                   class="px-6 pb-6 flex items-center justify-between border-t border-warmBorder/40 pt-4"
                 >
                   <div>
-                    <span class="text-xs text-darktext/60 block">250g</span>
+                    <span class="text-xs text-darktext/60 block">250 г</span>
                     <span class="font-heading font-bold text-xl text-primary"
                       >310 ₴</span
                     >
                   </div>
                   <button
-                    onclick="addToCart('Колумбія Супремо', 310, '250g')"
-                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2"
+                    type="button"
+                    onclick="addToCart('Колумбія Супремо', 310, '250 г')"
+                    class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-accent transition-colors text-sm font-semibold flex items-center gap-2 cursor-pointer"
                   >
                     <i class="fa-solid fa-plus"></i> В кошик
                   </button>
@@ -1066,7 +1083,7 @@
                   <blockquote
                     class="text-darktext/85 text-sm leading-relaxed flex-grow"
                   >
-                    «Ефіопія Яргачеф — це щось неймовірне! Смажать під
+                    «Ефіопія Їргачеф — це щось неймовірне! Смажать під
                     замовлення, і різниця зі «свіжою» кавою з полиць
                     супермаркетів колосальна. Тепер тільки ви».
                   </blockquote>
@@ -1198,9 +1215,9 @@
                   <blockquote
                     class="text-darktext/85 text-sm leading-relaxed flex-grow"
                   >
-                    «Був у ростерії особисто — хлопці з буквою S на упаковці
-                    зрозуміли, що таке Specialty. Консультація на рівні, я
-                    пішов із трьома пакетами замість одного».
+                    «Був у ростерії особисто — одразу видно, що хлопці знають,
+                    що таке Specialty. Консультація на рівні, я пішов із трьома
+                    пакетами замість одного».
                   </blockquote>
                   <figcaption
                     class="flex items-center gap-3 pt-4 border-t border-warmBorder/60"
@@ -1528,21 +1545,25 @@
             Отримай знижку 10% на перше замовлення
           </h2>
           <p class="text-secondary/80 max-w-xl mx-auto text-sm sm:text-base">
-            Введіть email та отримайте промокод у наш чат-бот чи на пошту.
+            Введіть email та отримайте промокод на знижку для першого замовлення
+            у нашому магазині.
           </p>
           <form
             onsubmit="handleSubscribe(event)"
+            novalidate
             class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
           >
             <input
+              id="subscribe-email"
               type="email"
               required
               placeholder="Ваш e-mail"
+              aria-label="Ваш e-mail для отримання промокоду"
               class="px-4 py-3 rounded-xl bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none focus:ring-2 focus:ring-accent flex-grow text-sm"
             />
             <button
               type="submit"
-              class="px-6 py-3 rounded-xl bg-accent text-white font-bold hover:bg-accentHover transition-colors text-sm"
+              class="px-6 py-3 rounded-xl bg-accent text-white font-bold hover:bg-accentHover transition-colors text-sm cursor-pointer"
             >
               Отримати
             </button>
@@ -1677,13 +1698,8 @@
               </div>
               <div class="text-xs">
                 <label for="agreement" class="text-darktext/80 cursor-pointer">
-                  Погоджуюся з
-                  <a
-                    href="#"
-                    class="text-accent underline hover:text-accentHover"
-                    >політикою конфіденційності</a
-                  >
-                  та обробкою персональних даних
+                  Погоджуюся з умовами обробки персональних даних для зворотного
+                  зв'язку та оформлення замовлення
                   <span class="text-accent">*</span>
                 </label>
                 <p
@@ -1710,12 +1726,23 @@
 
     <!-- 9. FOOTER -->
     <footer
-      class="bg-primary/95 text-secondary border-t border-secondary/10 py-12"
+      class="bg-primary/95 text-secondary border-t border-secondary/10 py-10"
     >
       <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-secondary/60"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary/75"
       >
         <p>© 2026 Смажена кава. Всі права захищено.</p>
+        <div class="flex flex-wrap items-center justify-center gap-6">
+          <a href="#services" class="hover:text-white transition-colors"
+            >Каталог</a
+          >
+          <a href="#constructor" class="hover:text-white transition-colors"
+            >Конструктор</a
+          >
+          <a href="#contacts" class="hover:text-white transition-colors"
+            >Контакти</a
+          >
+        </div>
       </div>
     </footer>
 
@@ -1741,9 +1768,10 @@
               <i class="fa-solid fa-cart-shopping text-accent"></i> Ваш кошик
             </h3>
             <button
+              type="button"
               onclick="closeCartModal()"
               aria-label="Закрити кошик"
-              class="text-darktext/60 hover:text-primary p-1"
+              class="text-darktext/60 hover:text-primary p-1 cursor-pointer"
             >
               <i class="fa-solid fa-xmark text-xl"></i>
             </button>
@@ -1754,7 +1782,10 @@
             </p>
           </div>
         </div>
-        <div id="cart-footer" class="hidden border-t border-warmBorder pt-4 space-y-4 shrink-0">
+        <div
+          id="cart-footer"
+          class="hidden border-t border-warmBorder pt-4 space-y-4 shrink-0"
+        >
           <div
             class="flex justify-between items-center font-heading font-bold text-lg text-primary"
           >
@@ -1762,6 +1793,7 @@
             <span id="cart-total-price">0 ₴</span>
           </div>
           <button
+            type="button"
             onclick="checkoutCart()"
             class="w-full py-3.5 bg-primary text-secondary rounded-xl font-bold hover:bg-accent transition-colors text-sm cursor-pointer"
           >
@@ -1773,22 +1805,53 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+      function loadRoastingVideo() {
+              const container = document.getElementById('youtube-facade');
+              if (!container) return;
+              container.innerHTML = `<iframe
+                title="Відеопрезентація процесу обсмаження кави"
+                class="w-full h-full border-0"
+                src="https://www.youtube-nocookie.com/embed/yXKVjt6cPRM?autoplay=1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>`;
+      }
+
       let cart = [];
 
+      function escapeText(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function toggleMobileMenu() {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-btn');
+        if (!menu) return;
+        const isHidden = menu.classList.toggle('hidden');
+        if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      }
+
+      function closeMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-btn');
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       }
 
       function filterCatalog(category, btn) {
-        document
-          .querySelectorAll('.catalog-filter-btn')
-          .forEach(
-            (b) =>
-              (b.className =
-                'catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all')
-          );
-        btn.className =
-          'catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white transition-all';
+        document.querySelectorAll('.catalog-filter-btn').forEach((b) => {
+          b.className =
+            'catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-warmBorder text-darktext hover:border-primary transition-all cursor-pointer';
+        });
+        if (btn) {
+          btn.className =
+            'catalog-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white transition-all cursor-pointer';
+        }
         document.querySelectorAll('.catalog-card').forEach((card) => {
           card.classList.toggle(
             'hidden',
@@ -1797,13 +1860,16 @@
         });
       }
 
-      function showToast(message) {
+      function showToast(message, isError = false) {
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');
         toast.className =
           'bg-primary text-secondary px-4 py-3 rounded-xl shadow-lg border border-warmBorder/20 text-xs sm:text-sm font-medium flex items-center gap-2 transition-opacity duration-300';
-        toast.innerHTML = `<i class="fa-solid fa-circle-check text-accent"></i><span>${message}</span>`;
+        const iconClass = isError
+          ? 'fa-solid fa-circle-exclamation text-red-400'
+          : 'fa-solid fa-circle-check text-accent';
+        toast.innerHTML = `<i class="${iconClass}"></i><span>${escapeText(message)}</span>`;
         container.appendChild(toast);
         setTimeout(() => {
           toast.classList.add('opacity-0');
@@ -1812,19 +1878,52 @@
       }
 
       function addToCart(title, price, size) {
-        cart.push({ id: Date.now() + Math.random(), title, price, size });
+        const numericPrice = Number(price);
+        if (!title || !Number.isFinite(numericPrice) || numericPrice <= 0) return;
+
+        const existing = cart.find(
+          (item) => item.title === title && item.size === size && item.price === numericPrice
+        );
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            title,
+            price: numericPrice,
+            size,
+            quantity: 1,
+          });
+        }
         updateCartUI();
         showToast(`Додано до кошика: ${title}`);
       }
 
-      function removeFromCart(index) {
-        if (index < 0 || index >= cart.length) return;
-        cart.splice(index, 1);
+      function changeCartQuantity(itemId, delta) {
+        const idx = cart.findIndex((item) => item.id === itemId);
+        if (idx === -1) return;
+        const nextQty = cart[idx].quantity + delta;
+        if (nextQty <= 0) {
+          cart.splice(idx, 1);
+        } else {
+          cart[idx].quantity = nextQty;
+        }
         updateCartUI();
       }
 
-      function getCartLength() {
-        return cart.length;
+      function removeFromCartById(itemId) {
+        const idx = cart.findIndex((item) => item.id === itemId);
+        if (idx === -1) return;
+        cart.splice(idx, 1);
+        updateCartUI();
+      }
+
+      function getCartTotalCount() {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function getCartTotalPrice() {
+        return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
       }
 
       function clearCartAfterOrder() {
@@ -1832,33 +1931,60 @@
         updateCartUI();
       }
 
-      function renderOrderItemsList(targetId, emptyText) {
+      function renderOrderItemsList(targetId, emptyText, allowQuantityControls = true) {
         const container = document.getElementById(targetId);
         if (!container) return 0;
 
         if (cart.length === 0) {
-          container.innerHTML = `<p class="text-center text-sm text-darktext/60 py-6">${emptyText}</p>`;
+          container.innerHTML = `<p class="text-center text-sm text-darktext/60 py-6">${escapeText(
+            emptyText
+          )}</p>`;
           return 0;
         }
 
-        let total = 0;
+        const total = getCartTotalPrice();
         container.innerHTML = cart
-          .map((item, index) => {
-            total += item.price;
-            return `<div class="flex justify-between items-center gap-3 bg-primary/5 p-3 rounded-xl border border-warmBorder">
+          .map((item) => {
+            const safeId = escapeText(item.id);
+            const safeTitle = escapeText(item.title);
+            const safeSize = escapeText(item.size);
+            const lineTotal = item.price * item.quantity;
+
+            const qtyControls = allowQuantityControls
+              ? `<div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="changeCartQuantity('${safeId}', -1)"
+                    aria-label="Зменшити кількість ${safeTitle}"
+                    class="w-7 h-7 rounded-lg bg-white border border-warmBorder text-primary hover:bg-primary/10 text-xs font-bold flex items-center justify-center cursor-pointer"
+                  >−</button>
+                  <span class="min-w-5 text-center text-xs font-bold text-primary">${item.quantity}</span>
+                  <button
+                    type="button"
+                    onclick="changeCartQuantity('${safeId}', 1)"
+                    aria-label="Збільшити кількість ${safeTitle}"
+                    class="w-7 h-7 rounded-lg bg-white border border-warmBorder text-primary hover:bg-primary/10 text-xs font-bold flex items-center justify-center cursor-pointer"
+                  >+</button>
+                </div>`
+              : `<span class="text-xs font-bold text-primary shrink-0">×${item.quantity}</span>`;
+
+            return `<div class="flex justify-between items-center gap-2 bg-primary/5 p-3 rounded-xl border border-warmBorder">
               <div class="min-w-0">
-                <p class="font-bold text-xs sm:text-sm text-primary break-words">${item.title}</p>
-                <p class="text-xs text-darktext/65 mt-0.5">${item.size} • <span class="font-semibold text-primary">${item.price} ₴</span></p>
+                <p class="font-bold text-xs sm:text-sm text-primary break-words">${safeTitle}</p>
+                <p class="text-xs text-darktext/65 mt-0.5">${safeSize} • <span class="font-semibold text-primary">${lineTotal} ₴</span></p>
               </div>
-              <button
-                type="button"
-                onclick="removeFromCart(${index})"
-                aria-label="Видалити ${item.title} з кошика"
-                title="Видалити товар"
-                class="shrink-0 w-8 h-8 rounded-lg bg-white border border-warmBorder text-red-500 hover:bg-red-50 hover:border-red-300 transition-colors flex items-center justify-center cursor-pointer"
-              >
-                <i class="fa-solid fa-trash-can text-xs"></i>
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                ${qtyControls}
+                <button
+                  type="button"
+                  onclick="removeFromCartById('${safeId}')"
+                  aria-label="Видалити ${safeTitle} з кошика"
+                  title="Видалити товар"
+                  class="shrink-0 w-8 h-8 rounded-lg bg-white border border-warmBorder text-red-500 hover:bg-red-50 hover:border-red-300 transition-colors flex items-center justify-center cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
             </div>`;
           })
           .join('');
@@ -1867,13 +1993,16 @@
       }
 
       function updateCartUI() {
+        const totalCount = getCartTotalCount();
+        const total = getCartTotalPrice();
+
         const counter = document.getElementById('cart-counter');
         if (counter) {
-          counter.innerText = cart.length;
-          counter.classList.toggle('hidden', cart.length === 0);
+          counter.innerText = String(totalCount);
+          counter.classList.toggle('hidden', totalCount === 0);
         }
 
-        const total = renderOrderItemsList('cart-items', 'Ваш кошик порожній');
+        renderOrderItemsList('cart-items', 'Ваш кошик порожній', true);
         const checkoutSection = document.getElementById('cart-footer');
         const cartTotalEl = document.getElementById('cart-total-price');
 
@@ -1882,8 +2011,11 @@
           checkoutSection.classList.toggle('hidden', cart.length === 0);
         }
 
-        // Оновлюємо також список товарів у вікні оформлення замовлення, якщо воно відкрите
-        renderOrderItemsList('checkout-items-list', 'Кошик порожній. Додайте товари, щоб оформити замовлення.');
+        renderOrderItemsList(
+          'checkout-items-list',
+          'Кошик порожній. Додайте товари, щоб оформити замовлення.',
+          true
+        );
         const checkoutTotalEl = document.getElementById('checkout-total-price');
         if (checkoutTotalEl) checkoutTotalEl.innerText = `${total} ₴`;
 
@@ -1922,9 +2054,24 @@
 
       function handleSubscribe(e) {
         e.preventDefault();
-        showToast('Промокод на знижку 10% надіслано!');
+        const input = e.target.querySelector('input[type="email"]');
+        const emailVal = input ? input.value.trim() : '';
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showToast('Введіть коректний e-mail для отримання промокоду.', true);
+          if (input) input.focus();
+          return;
+        }
+        showToast('Промокод на знижку 10% надіслано на ваш e-mail!');
         e.target.reset();
       }
+
+      window.CoffeeShop = {
+        addItem: addToCart,
+        getItems: () => cart.map((item) => ({ ...item })),
+        getTotal: getCartTotalPrice,
+        clear: clearCartAfterOrder,
+        closeCheckout: closeCheckoutModal,
+      };
     </script>
 
     <!-- CHECKOUT MODAL (Оформлення замовлення з видаленням товарів і валідацією) -->
@@ -1945,7 +2092,10 @@
         <div
           class="flex items-center justify-between pb-4 border-b border-warmBorder mb-5"
         >
-          <h3 id="checkout-modal-title" class="font-heading font-bold text-xl text-primary">
+          <h3
+            id="checkout-modal-title"
+            class="font-heading font-bold text-xl text-primary"
+          >
             <i class="fa-solid fa-clipboard-check text-accent"></i> Оформлення
             замовлення
           </h3>
@@ -1953,28 +2103,32 @@
             type="button"
             onclick="closeCheckoutModal()"
             aria-label="Закрити вікно оформлення замовлення"
-            class="text-darktext/60 hover:text-primary p-1"
+            class="text-darktext/60 hover:text-primary p-1 cursor-pointer"
           >
             <i class="fa-solid fa-xmark text-xl"></i>
           </button>
         </div>
 
-        <!-- Список обраних товарів з можливістю видалення -->
+        <!-- Список обраних товарів з можливістю видалення та зміни кількості -->
         <div class="mb-5 space-y-2">
-          <span class="block text-xs font-bold uppercase tracking-wider text-primary">
+          <span
+            class="block text-xs font-bold uppercase tracking-wider text-primary"
+          >
             Ваше замовлення
           </span>
-          <div id="checkout-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
-          <p id="checkoutCartError" class="hidden text-xs text-red-500 font-medium">
+          <div
+            id="checkout-items-list"
+            class="space-y-2 max-h-44 overflow-y-auto pr-1"
+          ></div>
+          <p
+            id="checkoutCartError"
+            class="hidden text-xs text-red-500 font-medium"
+          >
             Неможливо оформити порожній кошик. Додайте хоча б один товар.
           </p>
         </div>
 
-        <form
-          id="checkout-form"
-          novalidate
-          class="space-y-4"
-        >
+        <form id="checkout-form" novalidate class="space-y-4">
           <div class="space-y-1">
             <label
               for="order-name"
@@ -1991,7 +2145,10 @@
               aria-invalid="false"
               class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
-            <p id="orderNameError" class="hidden text-xs text-red-500 font-medium">
+            <p
+              id="orderNameError"
+              class="hidden text-xs text-red-500 font-medium"
+            >
               Введіть коректне ім'я та прізвище.
             </p>
           </div>
@@ -2012,7 +2169,10 @@
               aria-invalid="false"
               class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
-            <p id="orderPhoneError" class="hidden text-xs text-red-500 font-medium">
+            <p
+              id="orderPhoneError"
+              class="hidden text-xs text-red-500 font-medium"
+            >
               Введіть номер у форматі +380XXXXXXXXX.
             </p>
           </div>
@@ -2021,7 +2181,8 @@
             <label
               for="order-address"
               class="block text-xs font-bold uppercase tracking-wider text-primary"
-              >Місто та відділення Нової Пошти <span class="text-accent">*</span></label
+              >Місто та відділення Нової Пошти
+              <span class="text-accent">*</span></label
             >
             <input
               type="text"
@@ -2033,7 +2194,10 @@
               aria-invalid="false"
               class="w-full px-4 py-3 rounded-xl bg-white border border-warmBorder focus:outline-none focus:ring-2 focus:ring-accent text-sm transition-colors"
             />
-            <p id="orderAddressError" class="hidden text-xs text-red-500 font-medium">
+            <p
+              id="orderAddressError"
+              class="hidden text-xs text-red-500 font-medium"
+            >
               Вкажіть місто та номер відділення Нової Пошти.
             </p>
           </div>
@@ -2116,7 +2280,7 @@
       </div>
     </div>
 
-    <!-- лаб10 -->
+    <!-- Swiper, Fancybox & Typed.js -->
     <style>
       .review-swiper {
         --swiper-theme-color: #3d2314;
@@ -2192,7 +2356,7 @@
             1024: { slidesPerView: 3, spaceBetween: 28 },
           },
         });
- 
+
         if (typeof Fancybox !== 'undefined') {
           Fancybox.bind("[data-fancybox='coffee-gallery']", {
             animated: true,
@@ -2225,7 +2389,6 @@
         }
       });
     </script>
-    <!-- лаб10 -->
     <script src="java.js"></script>
     <script src="widget.js"></script>
   </body>

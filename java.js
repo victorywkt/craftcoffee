@@ -3,6 +3,15 @@ const REGEX_NAME = /^[a-zA-Zа-яА-ЯіІїЇєЄґҐ'\s-]+$/;
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REGEX_PHONE = /^\+380\d{9}$/;
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // --- СПІЛЬНІ UI-ФУНКЦІЇ ВАЛІДАЦІЇ ---
   function showError(input, errorId, message = null) {
@@ -101,7 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeSuccessModal() {
     if (successModal) {
       successModal.classList.add('hidden');
-      if (lastFocusedElement) lastFocusedElement.focus();
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
     }
   }
 
@@ -131,7 +142,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (value.length < 2 || !REGEX_NAME.test(value)) {
         if (showErrors) {
-          showError(usernameInput, 'nameError', "Введіть коректне ім'я (мінімум 2 символи, лише літери).");
+          showError(
+            usernameInput,
+            'nameError',
+            "Введіть коректне ім'я (мінімум 2 символи, лише літери)."
+          );
         }
         return false;
       }
@@ -179,7 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (value.length < 10) {
         if (showErrors) {
-          showError(messageInput, 'messageError', 'Повідомлення занадто коротке (мінімум 10 символів).');
+          showError(
+            messageInput,
+            'messageError',
+            'Повідомлення занадто коротке (мінімум 10 символів).'
+          );
         }
         return false;
       }
@@ -189,7 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function validateAgreement(showErrors = true) {
       if (!agreementInput.checked) {
-        if (showErrors) showError(agreementInput, 'agreementError', 'Потрібна ваша згода для продовження.');
+        if (showErrors) {
+          showError(agreementInput, 'agreementError', 'Потрібна ваша згода для продовження.');
+        }
         return false;
       }
       showSuccess(agreementInput, 'agreementError');
@@ -251,7 +272,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (value.length < 2 || !REGEX_NAME.test(value)) {
         if (showErrors) {
-          showError(orderNameInput, 'orderNameError', "Введіть коректне ім'я (мінімум 2 символи, лише літери).");
+          showError(
+            orderNameInput,
+            'orderNameError',
+            "Введіть коректне ім'я (мінімум 2 символи, лише літери)."
+          );
         }
         return false;
       }
@@ -264,7 +289,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const value = orderPhoneInput.value.trim();
 
       if (value === '') {
-        if (showErrors) showError(orderPhoneInput, 'orderPhoneError', 'Введіть номер телефону отримувача.');
+        if (showErrors) {
+          showError(orderPhoneInput, 'orderPhoneError', 'Введіть номер телефону отримувача.');
+        }
         return false;
       }
       if (!REGEX_PHONE.test(value)) {
@@ -287,7 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (value.length < 5) {
         if (showErrors) {
-          showError(orderAddressInput, 'orderAddressError', 'Вкажіть повніші дані доставки (мінімум 5 символів).');
+          showError(
+            orderAddressInput,
+            'orderAddressError',
+            'Вкажіть повніші дані доставки (мінімум 5 символів).'
+          );
         }
         return false;
       }
@@ -306,7 +337,11 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      if (typeof window.getCartLength === 'function' && window.getCartLength() === 0) {
+      const shop = window.CoffeeShop;
+      const items = shop && typeof shop.getItems === 'function' ? shop.getItems() : [];
+      const total = shop && typeof shop.getTotal === 'function' ? shop.getTotal() : 0;
+
+      if (!items.length) {
         const cartEmptyError = document.getElementById('checkoutCartError');
         if (cartEmptyError) cartEmptyError.classList.remove('hidden');
         return;
@@ -323,12 +358,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const customerName = orderNameInput.value.trim();
+      const customerAddress = orderAddressInput.value.trim();
+      const orderNumber = `СК-${Math.floor(100000 + Math.random() * 900000)}`;
 
-      if (typeof window.clearCartAfterOrder === 'function') {
-        window.clearCartAfterOrder();
+      const itemsSummaryHtml = items
+        .map(
+          (item) =>
+            `<li class="flex justify-between gap-2 text-xs text-darktext/85"><span>${escapeHtml(
+              item.title
+            )} (${escapeHtml(item.size)}) × ${item.quantity}</span><strong class="text-primary shrink-0">${
+              item.price * item.quantity
+            } ₴</strong></li>`
+        )
+        .join('');
+
+      if (shop && typeof shop.clear === 'function') {
+        shop.clear();
       }
-      if (typeof window.closeCheckoutModal === 'function') {
-        window.closeCheckoutModal();
+      if (shop && typeof shop.closeCheckout === 'function') {
+        shop.closeCheckout();
       }
 
       checkoutForm.reset();
@@ -338,7 +386,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       openSuccessModal(
         'Замовлення оформлено!',
-        `Дякуємо, <strong>${customerName}</strong>! Ваше замовлення прийнято в обробку. Ми зв'яжемося з вами найближчим часом.`
+        `Дякуємо, <strong>${escapeHtml(customerName)}</strong>! Замовлення <strong>#${orderNumber}</strong> прийнято в обробку.<div class="mt-3 p-3 rounded-xl bg-secondary border border-warmBorder text-left space-y-2"><ul class="space-y-1">${itemsSummaryHtml}</ul><div class="pt-2 border-t border-warmBorder/70 flex justify-between text-xs font-bold text-primary"><span>Доставка:</span><span class="font-normal text-right">${escapeHtml(
+          customerAddress
+        )}</span></div><div class="flex justify-between text-sm font-black text-accent"><span>Разом:</span><span>${total} ₴</span></div></div>`
       );
     });
   }

@@ -101,12 +101,39 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = btn.getAttribute(attrName);
       const isSelected = val === activeValue;
       btn.setAttribute('aria-checked', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
       btn.classList.toggle('bg-primary', isSelected);
       btn.classList.toggle('text-white', isSelected);
       btn.classList.toggle('border-primary', isSelected);
       btn.classList.toggle('bg-white', !isSelected);
       btn.classList.toggle('text-darktext', !isSelected);
       btn.classList.toggle('border-warmBorder', !isSelected);
+    });
+  }
+
+  function bindRadioGroup(buttons, attrName, onSelect) {
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const nextVal = btn.getAttribute(attrName);
+        if (nextVal) {
+          onSelect(nextVal);
+        }
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+          return;
+        }
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+        const nextIdx = (idx + dir + buttons.length) % buttons.length;
+        const nextBtn = buttons[nextIdx];
+        const nextVal = nextBtn.getAttribute(attrName);
+        if (nextVal) {
+          onSelect(nextVal);
+          nextBtn.focus();
+        }
+      });
     });
   }
 
@@ -260,10 +287,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (summaryDiscountNote) {
       if (weightInfo.discountText) {
-        summaryDiscountNote.textContent = weightInfo.discountText;
         summaryDiscountNote.classList.remove('hidden');
       } else {
-        summaryDiscountNote.textContent = '';
         summaryDiscountNote.classList.add('hidden');
       }
     }
@@ -298,57 +323,44 @@ document.addEventListener('DOMContentLoaded', () => {
     slider.addEventListener('change', updateWidget);
   }
 
-  roastButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextVal = btn.getAttribute('data-roast');
-      if (nextVal) {
-        state.roast = nextVal;
-        updateWidget();
-      }
-    });
+  bindRadioGroup(roastButtons, 'data-roast', (nextVal) => {
+    state.roast = nextVal;
+    updateWidget();
   });
 
-  grindButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextVal = btn.getAttribute('data-grind');
-      if (nextVal) {
-        state.grind = nextVal;
-        updateWidget();
-      }
-    });
+  bindRadioGroup(grindButtons, 'data-grind', (nextVal) => {
+    state.grind = nextVal;
+    updateWidget();
   });
 
-  packButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextVal = btn.getAttribute('data-pack');
-      if (nextVal) {
-        state.pack = nextVal;
-        updateWidget();
-      }
-    });
+  bindRadioGroup(packButtons, 'data-pack', (nextVal) => {
+    state.pack = nextVal;
+    updateWidget();
   });
 
-  weightButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextVal = btn.getAttribute('data-weight');
-      if (nextVal) {
-        state.weight = nextVal;
-        updateWidget();
-      }
-    });
+  bindRadioGroup(weightButtons, 'data-weight', (nextVal) => {
+    state.weight = nextVal;
+    updateWidget();
   });
 
   if (addBtn) {
     addBtn.addEventListener('click', () => {
       updateWidget();
-      if (!lastCalculatedBlend || typeof window.addToCart !== 'function') {
-        return;
+      if (!lastCalculatedBlend) return;
+
+      if (window.CoffeeShop && typeof window.CoffeeShop.addItem === 'function') {
+        window.CoffeeShop.addItem(
+          lastCalculatedBlend.title,
+          lastCalculatedBlend.price,
+          lastCalculatedBlend.size
+        );
+      } else if (typeof window.addToCart === 'function') {
+        window.addToCart(
+          lastCalculatedBlend.title,
+          lastCalculatedBlend.price,
+          lastCalculatedBlend.size
+        );
       }
-      window.addToCart(
-        lastCalculatedBlend.title,
-        lastCalculatedBlend.price,
-        lastCalculatedBlend.size
-      );
     });
   }
 
